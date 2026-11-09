@@ -167,6 +167,7 @@
       </div>
 
       <div id="pane-pix">
+        <div class="alerta info hidden" id="pix-desc"></div>
         <div id="bloco-pix-cc">
           <label>Pix copia e cola</label>
           <div class="copia" id="pix-cc"></div>
@@ -372,7 +373,7 @@ function atualizarFormato() {
   $('titulo-a1').textContent = dupla ? 'Atleta 1 (responsável)' : 'Atleta';
   $('valor-cat').classList.toggle('hidden', !f);
   const lote = evento.lote ? ` (${evento.lote}, até ${evento.loteAte})` : '';
-  if (f) $('valor-cat').textContent = `Valor da inscrição${lote}: ` + brl(dupla ? evento.valorDupla : evento.valorIndividual) + (dupla ? ' por dupla' : '');
+  if (f) $('valor-cat').textContent = `Valor da inscrição${lote}: ` + brl(dupla ? evento.valorDupla : evento.valorIndividual) + (dupla ? ' por dupla' : '') + (evento.descontoPix ? ` · ${evento.descontoPix}% de desconto no Pix` : '');
   renderTermo();
 }
 
@@ -521,8 +522,20 @@ function abrirPagamento(d) {
   mostrar('tela-pagamento');
 }
 
+// Lote promocional: valor com desconto no Pix (só para quem ainda não pagou)
+function valorPixInfo() {
+  const pg = (inscricao && inscricao.pagamento) || {};
+  const d = Number(pg.descontoPix) || 0;
+  if (!d || !inscricao || inscricao.status !== 'PENDENTE') return null;
+  return { pct: d, valor: Math.round(Number(inscricao.valor) * (100 - d)) / 100, ate: pg.loteAte };
+}
+
 function escolherForma(f) {
   forma = f;
+  const pix = valorPixInfo();
+  $('p-valor').innerHTML = (f === 'Pix' && pix) ? `<s style="opacity:.5;font-size:1.1rem">${brl(inscricao.valor)}</s> ${brl(pix.valor)}` : brl(inscricao.valor);
+  $('pix-desc').classList.toggle('hidden', !pix);
+  if (pix) $('pix-desc').innerHTML = `Pagando no <b>Pix</b>${pix.ate ? ' até ' + esc(pix.ate) : ''}, você tem <b>${pix.pct}% de desconto</b>: pague <b>${brl(pix.valor)}</b>.`;
   $('tab-pix').classList.toggle('ativo', f === 'Pix');
   $('tab-cartao').classList.toggle('ativo', f === 'Cartão');
   $('pane-pix').classList.toggle('hidden', f !== 'Pix');
