@@ -16,47 +16,83 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { background: var(--fundo); color: var(--texto); font-family: Inter, system-ui, sans-serif; font-size: 15px; line-height: 1.45; min-height: 100vh; }
   button, select { font-family: inherit; font-size: 15px; }
-  header { background: linear-gradient(180deg, #1d0f0a 0%, var(--preto) 100%); border-bottom: 3px solid var(--laranja); padding: 22px 16px 0; text-align: center; }
-  header img { max-height: 64px; margin-bottom: 6px; }
-  header h1 { font-family: 'Bebas Neue', sans-serif; font-size: 2.4rem; letter-spacing: 1px; line-height: .95; }
+  header.topo { position: relative; overflow: hidden; border-bottom: 4px solid var(--laranja); background: linear-gradient(180deg, #1d0f0a 0%, var(--preto) 100%); }
+  header.topo .bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(.28); }
+  header.topo .in { position: relative; padding: 38px 16px 24px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; }
+  header.topo #logo { max-height: 56px; }
+  .evento { font-weight: 800; font-size: .72rem; letter-spacing: 5px; color: var(--laranja); text-transform: uppercase; }
+  header h1 { font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: clamp(3.2rem, 9vw, 6rem); line-height: .95; letter-spacing: 2px; }
   header h1 span { color: var(--laranja); }
-  header .info { color: var(--sub); font-size: .85rem; margin-top: 6px; }
-  .ao-vivo { display: inline-flex; align-items: center; gap: 6px; font-size: .75rem; color: var(--sub); margin-top: 8px; }
-  .ao-vivo i { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 0 rgba(76,175,80,.7); animation: pulso 2s infinite; }
-  .ao-vivo.erro i { background: #FF5252; animation: none; }
-  @keyframes pulso { 70% { box-shadow: 0 0 0 8px rgba(76,175,80,0); } 100% { box-shadow: 0 0 0 0 rgba(76,175,80,0); } }
-  nav { display: flex; max-width: 640px; margin: 14px auto 0; }
-  nav button { flex: 1; background: none; border: none; color: var(--sub); font-family: 'Bebas Neue', sans-serif; font-size: 1.2rem; letter-spacing: .5px; padding: 8px 6px 10px; border-bottom: 3px solid transparent; margin-bottom: -3px; cursor: pointer; }
-  nav button.ativo { color: var(--laranja); border-color: var(--laranja); }
-  main { max-width: 640px; margin: 0 auto; padding: 16px 16px 60px; }
-  .chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 14px; scrollbar-width: none; }
-  .chips::-webkit-scrollbar { display: none; }
-  .chip { flex-shrink: 0; background: var(--preto); border: 1px solid var(--borda); color: var(--sub); border-radius: 999px; padding: 8px 14px; font-weight: 600; font-size: .85rem; cursor: pointer; white-space: nowrap; }
+  header .info { color: #d0d0d0; font-weight: 600; font-size: .95rem; }
+  nav { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 10px; }
+  nav button, .regras { font-family: inherit; font-weight: 700; font-size: .85rem; color: var(--texto); padding: 9px 16px; border: 2px solid var(--borda); background: rgba(0,0,0,.45); border-radius: 10px; cursor: pointer; text-decoration: none; }
+  nav button.ativo { background: var(--laranja); border-color: var(--laranja); color: #fff; }
+  .regras { border-color: var(--texto); }
+  main { max-width: 1200px; margin: 0 auto; padding: 26px 16px 40px; }
+  #aba-baterias, #aba-contestar { max-width: 640px; margin: 0 auto; }
+  .rotulo { font-weight: 800; font-size: .72rem; letter-spacing: 4px; color: var(--laranja); margin-bottom: 10px; }
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 26px; }
+  .chip { background: var(--preto); border: 2px solid var(--borda); color: var(--texto); border-radius: 999px; padding: 9px 16px; font-weight: 700; font-size: .85rem; cursor: pointer; white-space: nowrap; flex-shrink: 0; }
   .chip.ativo { background: var(--laranja); border-color: var(--laranja); color: #fff; }
   /* Pódio */
-  .podio { display: grid; grid-template-columns: 1fr 1.15fr 1fr; gap: 8px; align-items: end; margin: 6px 0 18px; }
-  .degrau { background: var(--preto); border: 1px solid var(--borda); border-radius: 14px 14px 6px 6px; padding: 12px 8px; text-align: center; min-width: 0; }
-  .degrau .med { font-size: 1.7rem; line-height: 1; }
-  .degrau .nome { font-weight: 700; font-size: .9rem; margin-top: 6px; overflow-wrap: anywhere; }
-  .degrau .pts { font-family: 'Bebas Neue', sans-serif; font-size: 1.6rem; line-height: 1; margin-top: 6px; }
-  .degrau.p1 { padding-top: 20px; border-color: var(--ouro); background: linear-gradient(180deg, #2b2310 0%, var(--preto) 70%); }
-  .degrau.p1 .pts { color: var(--ouro); font-size: 2rem; }
-  .degrau.p2 .pts { color: var(--prata); }
-  .degrau.p3 .pts { color: var(--bronze); }
+  .podio { display: grid; grid-template-columns: 1fr 1.15fr 1fr; gap: 14px; align-items: end; max-width: 860px; margin: 0 auto 30px; }
+  .degrau { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; background: var(--preto); border: 2px solid var(--borda); border-top: 6px solid var(--c); border-radius: 16px; padding: 20px 10px 18px; min-width: 0; }
+  .degrau.p1 { border-color: var(--c); padding-top: 30px; }
+  .degrau .n { font-family: 'Bebas Neue', sans-serif; font-size: 4.4rem; line-height: .9; color: var(--c); }
+  .degrau.p1 .n { font-size: 6.2rem; }
+  .degrau .lug { font-weight: 800; font-size: .68rem; letter-spacing: 3px; color: var(--sub); }
+  .degrau .nome { font-weight: 800; font-size: 1.05rem; overflow-wrap: anywhere; }
+  .degrau .box { color: var(--sub); font-size: .8rem; font-weight: 600; }
+  .degrau .pts { font-family: 'Bebas Neue', sans-serif; font-size: 1.9rem; color: var(--laranja); line-height: 1.1; }
   .degrau.vazio { visibility: hidden; }
-  /* Lista */
-  .lista { background: var(--preto); border: 1px solid var(--borda); border-radius: 14px; overflow: hidden; }
-  .linha { display: grid; grid-template-columns: 38px 1fr auto 18px; gap: 10px; align-items: center; padding: 12px 14px; border-bottom: 1px solid var(--borda); cursor: pointer; }
-  .linha:last-child { border-bottom: none; }
-  .pos { font-family: 'Bebas Neue', sans-serif; font-size: 1.6rem; text-align: center; color: var(--laranja); }
-  .pos.sem { color: var(--sub); font-size: 1.2rem; }
+  .p1 { --c: var(--ouro); } .p2 { --c: var(--prata); } .p3 { --c: var(--bronze); }
+  .c1 { color: var(--ouro); } .c2 { color: var(--prata); } .c3 { color: var(--bronze); }
+  .titulo-cat { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+  .titulo-cat h2 { font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 2rem; letter-spacing: 1px; }
+  .titulo-cat span { color: var(--sub); font-size: .8rem; }
+  /* Tabela (computador) */
+  .tabela { overflow-x: auto; border: 2px solid var(--borda); border-radius: 16px; background: #141414; }
+  .tabela table { width: 100%; min-width: 980px; border-collapse: collapse; }
+  .tabela th { padding: 12px 10px; font-weight: 800; font-size: .7rem; letter-spacing: 1.5px; color: var(--sub); border-bottom: 2px solid var(--borda); text-align: center; white-space: nowrap; text-transform: uppercase; }
+  .tabela th.esq { text-align: left; }
+  .tabela td { padding: 11px 10px; border-bottom: 1px solid var(--borda); text-align: center; vertical-align: middle; }
+  .tabela tr.eq.clica { cursor: pointer; } .tabela tr.eq:hover td { background: #1a1a1a; }
+  .tabela .sep { border-left: 1px solid var(--borda); }
+  .tabela td.pos { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; text-align: left; padding-left: 14px; }
+  .tabela td.eqn, .tabela td.box { text-align: left; }
+  .tabela td.box { color: #d0d0d0; font-size: .85rem; font-weight: 600; }
+  .pt { display: block; font-family: 'Bebas Neue', sans-serif; font-size: 1.6rem; line-height: 1; }
+  .rs { font-size: .74rem; color: var(--sub); white-space: nowrap; }
+  .sem-res { color: var(--sub); font-size: 1.3rem; }
+  .tabela td.total { font-family: 'Bebas Neue', sans-serif; font-size: 2.1rem; color: var(--laranja); text-align: right; padding-right: 16px; }
+  .tabela tr.det td { text-align: left; background: #111; padding: 10px 14px; }
+  .tabela tr.det .cargas { max-width: 560px; }
+  .lider td { background: rgba(255,87,34,.06); }
+  /* Cartões (celular) */
+  .cartoes { display: none; flex-direction: column; gap: 10px; }
+  .cartao { background: var(--preto); border: 2px solid var(--borda); border-radius: 14px; padding: 12px; }
+  .cartao.clica { cursor: pointer; }
+  .cartao.lider { border-color: rgba(255,87,34,.5); }
+  .cartao .top { display: flex; align-items: center; gap: 12px; }
+  .cartao .pos { font-family: 'Bebas Neue', sans-serif; font-size: 1.9rem; width: 34px; line-height: 1; }
+  .cartao .nm { flex: 1; min-width: 0; }
+  .cartao .tot { font-family: 'Bebas Neue', sans-serif; font-size: 1.9rem; color: var(--laranja); line-height: 1; }
+  .grade { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; margin-top: 10px; }
+  .grade > div { display: flex; flex-direction: column; align-items: center; gap: 1px; background: var(--fundo); border-radius: 8px; padding: 6px 2px; min-width: 0; }
+  .grade .l { font-weight: 800; font-size: .55rem; letter-spacing: 1px; color: var(--sub); }
+  .grade .pt { font-size: 1.25rem; }
+  .grade .rs { font-size: .56rem; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+  .cartao .det { display: none; margin-top: 10px; }
+  .cartao.aberta .det { display: block; }
   .nome { font-weight: 700; overflow-wrap: anywhere; }
   .atl { color: var(--sub); font-size: .8rem; }
-  .tot { font-family: 'Bebas Neue', sans-serif; font-size: 1.6rem; text-align: right; }
-  .seta { color: var(--sub); transition: transform .2s; font-size: .8rem; }
-  .linha.aberta .seta { transform: rotate(90deg); }
-  .det { display: none; grid-column: 1 / -1; margin-top: 8px; }
-  .linha.aberta .det { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .legenda { color: var(--sub); font-size: .8rem; line-height: 1.5; margin-top: 14px; }
+  @media (max-width: 760px) {
+    .tabela { display: none; } .cartoes { display: flex; }
+    .chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } .chips::-webkit-scrollbar { display: none; }
+    .podio { gap: 8px; } .degrau { padding: 16px 6px 14px; } .degrau.p1 { padding-top: 22px; }
+    .degrau .n { font-size: 3rem; } .degrau.p1 .n { font-size: 4rem; } .degrau .nome { font-size: .82rem; } .degrau .pts { font-size: 1.4rem; }
+  }
   .wod { background: var(--fundo); border: 1px solid var(--borda); border-radius: 10px; padding: 8px; text-align: center; }
   .wod .t { color: var(--sub); font-size: .68rem; text-transform: uppercase; letter-spacing: .5px; }
   .wod .s { font-weight: 700; margin-top: 2px; }
@@ -113,32 +149,36 @@
   .hist { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; padding: 10px 0; border-bottom: 1px solid var(--borda); }
   .hist:last-child { border-bottom: none; }
   .revisao { display: inline-block; background: #5A4300; color: #FFE082; font-size: .65rem; font-weight: 700; padding: 1px 6px; border-radius: 5px; text-transform: uppercase; letter-spacing: .3px; vertical-align: middle; margin-left: 4px; }
-  .regras { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; background: var(--laranja-esc); border: 1px solid var(--laranja); color: var(--texto); text-decoration: none; font-weight: 600; font-size: .82rem; padding: 6px 14px; border-radius: 999px; }
-  footer { text-align: center; color: #555; font-size: .75rem; padding: 0 16px 30px; }
+  footer { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 24px 16px 34px; border-top: 1px solid var(--borda); text-align: center; color: var(--sub); font-size: .8rem; }
+  footer .ao-vivo { margin-top: 0; font-weight: 700; color: var(--texto); font-size: .85rem; }
 </style>
 </head>
 <body>
 
-<header>
-  <img id="logo" class="hidden" alt="">
-  <h1 id="titulo">Leader<span>board</span></h1>
-  <div class="info" id="info"></div>
-  <div class="ao-vivo" id="ao-vivo"><i></i><span id="atualizado">Carregando...</span></div><br>
-  <a class="regras hidden" id="regras" target="_blank" rel="noopener">📋 Regras das provas</a>
-  <nav>
-    <button data-aba="ranking" class="ativo">Ranking</button>
-    <button data-aba="baterias">Baterias</button>
-    <button data-aba="contestar">Contestar</button>
-  </nav>
+<header class="topo">
+  <img class="bg hidden" id="fundo" alt="">
+  <div class="in">
+    <img id="logo" class="hidden" alt="">
+    <div class="evento" id="evento-nome"></div>
+    <h1>Placar <span>oficial</span></h1>
+    <div class="info" id="info"></div>
+    <nav>
+      <button data-aba="ranking" class="ativo">Ranking</button>
+      <button data-aba="baterias">Baterias</button>
+      <button data-aba="contestar">Contestar</button>
+      <a class="regras hidden" id="regras" target="_blank" rel="noopener">Regras das provas</a>
+    </nav>
+  </div>
 </header>
 
 <main>
   <div id="carregando"><div class="spinner"></div></div>
   <section id="aba-ranking" class="hidden">
+    <div class="rotulo">SELECIONE A CATEGORIA</div>
     <div class="chips" id="chips"></div>
     <div id="podio"></div>
     <div id="lista"></div>
-    <p class="nota">“Em revisão”: há uma contestação aberta; o resultado pode mudar.<br>Toque numa linha para ver os WODs. Pontos por colocação (1º=100, 2º=94, 3º=88...): no WOD 1, Deadlift, Clean, Thruster e o Total pontuam separado (até 400); WODs 2 e 3 valem até 100 cada.<br>Empate: mais 1º lugares, depois mais 2º, depois melhor colocação no WOD 3.</p>
+    <p class="legenda">Pontos por colocação em cada prova (1º = 100, 2º = 94, 3º = 88...): no WOD 1, Deadlift, Clean, Thruster e o Total pontuam separados; WOD 2 e WOD 3 valem até 100 cada. — = prova ainda não realizada. “Em revisão”: há uma contestação aberta e o resultado pode mudar. Empate: mais 1º lugares, depois mais 2º, depois a melhor colocação no WOD 3.</p>
   </section>
   <section id="aba-baterias" class="hidden"></section>
   <section id="aba-contestar" class="hidden">
@@ -157,13 +197,17 @@
   </section>
 </main>
 
-<footer>Roque Box · Goiânia</footer>
+<footer>
+  <div class="ao-vivo" id="ao-vivo"><i></i><span id="atualizado">Carregando...</span></div>
+  <div>Roque Box · Goiânia · #RoqueGamesEvolution</div>
+</footer>
 
 <script>
 /* ======= CONFIGURAÇÃO ======= */
 const API_URL = 'https://script.google.com/macros/s/AKfycbwJbylWnumah7OoEetrUgNC_RFeRbXJn26zUwpQbtngDcPlj1-dVsMzuFiLiV8R5pGBGQ/exec'; // a MESMA URL do inscricao.html (termina em /exec)
 const ATUALIZAR_A_CADA = 30; // segundos
 const REGRAS_URL = ''; // link do Guia do Atleta no Drive (o mesmo da bio). Vazio = botão escondido.
+const FUNDO_URL = 'fundo.jpg'; // imagem de fundo do topo (ex.: 'fundo.jpg' enviado no GitHub). Vazio = fundo escuro.
 /* ============================ */
 
 const params = new URLSearchParams(location.search);
@@ -184,7 +228,7 @@ async function carregar() {
     if (!j.ok) throw new Error(j.erro || 'Erro ao carregar.');
     dados = j;
     $('ao-vivo').classList.remove('erro');
-    $('atualizado').textContent = 'Ao vivo · atualizado às ' + j.atualizadoEm;
+    $('atualizado').textContent = 'Atualizado em tempo real · última atualização às ' + j.atualizadoEm;
     cabecalho();
     render();
   } catch (e) {
@@ -196,8 +240,8 @@ async function carregar() {
 
 function cabecalho() {
   const ev = dados.evento;
-  document.title = 'Leaderboard | ' + ev.nome;
-  $('titulo').textContent = ev.nome;
+  document.title = 'Placar oficial | ' + ev.nome;
+  $('evento-nome').textContent = ev.nome;
   $('info').textContent = [ev.data, ev.local].filter(Boolean).join(' · ');
   if (ev.logo) { $('logo').src = ev.logo; $('logo').classList.remove('hidden'); }
 }
@@ -212,40 +256,74 @@ function render() {
 }
 
 /* ---------- Ranking ---------- */
+// Colunas: Deadlift, Clean, Thruster e Total do WOD 1 + WOD 2 + WOD 3
+function colunas(equipes) {
+  const w1 = dados.wods[0].id;
+  const ex = equipes.find(e => e.wods[w1] && e.wods[w1].movs);
+  const movs = ex ? ex.wods[w1].movs.map(m => m.nome) : ['Deadlift', 'Clean', 'Thruster', 'Total'];
+  const curto = { Deadlift: 'DL', Clean: 'Clean', Thruster: 'THR', Total: 'Tot W1' };
+  return movs.map(m => ({
+    rot: m === 'Total' ? 'Total W1' : m, curto: curto[m] || m.slice(0, 5), sep: m === 'Total',
+    get: e => { const x = e.wods[w1]; const mv = x && x.movs && x.movs.find(z => z.nome === m); return mv ? { pt: mv.pontos, rs: mv.exibir } : null; }
+  })).concat(dados.wods.slice(1).map((w, j) => ({
+    rot: 'WOD ' + (j + 2), curto: 'WOD ' + (j + 2), sep: j === 0, wid: w.id,
+    get: e => { const x = e.wods[w.id]; return x ? { pt: x.pontos, rs: x.exibir } : null; }
+  })));
+}
+const corPos = p => p >= 1 && p <= 3 ? 'c' + p : '';
+const selo = '<span class="revisao">em revisão</span>';
+
 function renderRanking() {
   const rk = dados.ranking;
   if (!rk.length) { $('chips').innerHTML = ''; $('podio').innerHTML = ''; $('lista').innerHTML = '<div class="vazio">O ranking aparece aqui assim que os primeiros resultados forem publicados.</div>'; return; }
   if (!rk.some(c => c.categoria === cat)) cat = rk[0].categoria;
   $('chips').innerHTML = rk.map(c => `<button class="chip ${c.categoria === cat ? 'ativo' : ''}" data-cat="${esc(c.categoria)}">${esc(c.categoria)}</button>`).join('');
   const atual = rk.find(c => c.categoria === cat);
-  const comPos = atual.equipes.filter(e => e.posicao);
+  const eqs = atual.equipes;
+  const comPos = eqs.filter(e => e.posicao);
+  const temBox = eqs.some(e => e.Box);
 
+  // Pódio: 2º · 1º · 3º
   if (comPos.length) {
     const top = [comPos.find(e => e.posicao === 2) || comPos[1], comPos[0], comPos.find(e => e.posicao === 3) || comPos[2]];
-    const lugar = ['p2', 'p1', 'p3'];
     $('podio').innerHTML = `<div class="podio">${top.map((e, i) => e
-      ? `<div class="degrau ${lugar[i]}"><div class="med">${MED[e.posicao] || e.posicao + 'º'}</div><div class="nome">${esc(e.Equipe)}</div><div class="pts">${e.total}</div></div>`
-      : `<div class="degrau vazio"></div>`).join('')}</div>`;
+      ? `<div class="degrau p${e.posicao <= 3 ? e.posicao : 3}"><div class="n">${e.posicao}º</div><div class="lug">${e.posicao}º LUGAR</div><div class="nome">${esc(e.Equipe)}</div>${e.Box ? `<div class="box">${esc(e.Box)}</div>` : ''}<div class="pts">${e.total} pts</div></div>`
+      : '<div class="degrau vazio"></div>').join('')}</div>`;
   } else {
     $('podio').innerHTML = '';
   }
 
-  $('lista').innerHTML = `<div class="lista">${atual.equipes.map((e, i) => {
-    const id = cat + '|' + e.Equipe;
-    return `<div class="linha ${abertos.has(id) ? 'aberta' : ''}" data-id="${esc(id)}">
-      <div class="pos ${e.posicao ? '' : 'sem'}">${e.posicao ? e.posicao + 'º' : '—'}</div>
-      <div><div class="nome">${esc(e.Equipe)}${e.revisao && e.revisao.length ? '<span class="revisao">em revisão</span>' : ''}</div>${e.Atletas ? `<div class="atl">${esc(e.Atletas)}</div>` : ''}</div>
-      <div class="tot">${e.posicao ? e.total : '<span class="atl">aguardando</span>'}</div>
-      <div class="seta">▶</div>
-      <div class="det">${dados.wods.map((w, j) => {
-        const x = e.wods[w.id];
-        const rev = e.revisao && e.revisao.includes(w.id);
-        const pts = !x ? '&nbsp;' : x.movs ? x.pontos + ' pts' : x.pos + 'º · ' + x.pontos + ' pts';
-        const movs = x && x.movs ? `<div class="movs">${x.movs.map(m => `<div>${esc(({ Deadlift: 'DL', Clean: 'CL', Thruster: 'TH', Total: 'TOT' })[m.nome] || m.nome.slice(0, 2).toUpperCase())} <b>${esc(m.exibir.replace(' kg', ''))}</b> · ${m.pos}º</div>`).join('')}</div>` : '';
-        return `<div class="wod"><div class="t">WOD ${j + 1}</div><div class="s">${x ? esc(x.exibir) : '—'}</div><div class="p">${pts}</div>${movs}${rev ? '<span class="revisao">em revisão</span>' : ''}</div>`;
-      }).join('')}${cargasDupla(e)}</div>
-    </div>`;
+  const cols = colunas(eqs);
+  const cel = r => r ? `<span class="pt">${r.pt}</span><span class="rs">${esc(r.rs)}</span>` : '<span class="sem-res">—</span>';
+  const rev = (e, c) => c.wid && e.revisao && e.revisao.includes(c.wid) ? '<br>' + selo : '';
+  const detalhe = e => cargasDupla(e);
+
+  // Tabela (computador)
+  const tabela = `<div class="tabela"><table><thead><tr><th class="esq" style="padding-left:14px">Pos</th><th class="esq">Equipe / Atletas</th>${temBox ? '<th class="esq">Box</th>' : ''}
+    ${cols.map(c => `<th class="${c.sep ? 'sep' : ''}">${c.rot}</th>`).join('')}<th class="sep" style="text-align:right;padding-right:16px;color:var(--laranja)">Total</th></tr></thead><tbody>
+    ${eqs.map(e => {
+      const id = cat + '|' + e.Equipe, det = detalhe(e), ab = abertos.has(id);
+      return `<tr class="eq ${det ? 'clica' : ''} ${e.posicao === 1 ? 'lider' : ''}" data-id="${esc(id)}">
+        <td class="pos ${corPos(e.posicao)}">${e.posicao ? e.posicao + 'º' : '—'}</td>
+        <td class="eqn"><b>${esc(e.Equipe)}</b>${e.revisao && e.revisao.length ? selo : ''}${e.Atletas ? `<div class="atl">${esc(e.Atletas)}</div>` : ''}</td>
+        ${temBox ? `<td class="box">${esc(e.Box || '')}</td>` : ''}
+        ${cols.map(c => `<td class="${c.sep ? 'sep' : ''}">${cel(c.get(e))}${rev(e, c)}</td>`).join('')}
+        <td class="total sep">${e.posicao ? e.total : '<span class="rs">aguardando</span>'}</td></tr>
+        ${det && ab ? `<tr class="det"><td colspan="${cols.length + (temBox ? 4 : 3)}">${det}</td></tr>` : ''}`;
+    }).join('')}</tbody></table></div>`;
+
+  // Cartões (celular)
+  const cartoes = `<div class="cartoes">${eqs.map(e => {
+    const id = cat + '|' + e.Equipe, det = detalhe(e);
+    return `<div class="cartao ${det ? 'clica' : ''} ${e.posicao === 1 ? 'lider' : ''} ${abertos.has(id) ? 'aberta' : ''}" data-id="${esc(id)}">
+      <div class="top"><span class="pos ${corPos(e.posicao)}">${e.posicao ? e.posicao + 'º' : '—'}</span>
+        <div class="nm"><div class="nome">${esc(e.Equipe)}${e.revisao && e.revisao.length ? selo : ''}</div><div class="atl">${esc([e.Box, e.Atletas].filter(Boolean).join(' · '))}</div></div>
+        <span class="tot">${e.posicao ? e.total : ''}</span></div>
+      <div class="grade">${cols.map(c => { const r = c.get(e); return `<div><span class="l">${c.curto.toUpperCase()}</span>${r ? `<span class="pt">${r.pt}</span><span class="rs">${esc(r.rs.replace(' rounds', 'r'))}</span>` : '<span class="pt sem-res">—</span>'}</div>`; }).join('')}</div>
+      ${det ? `<div class="det">${det}</div>` : ''}</div>`;
   }).join('')}</div>`;
+
+  $('lista').innerHTML = `<div class="titulo-cat"><h2>${esc(cat)}</h2><span>Pontos por prova · resultado embaixo${eqs.some(e => cargasDupla(e)) ? ' · toque na dupla para ver as cargas de cada atleta' : ''}</span></div>${tabela}${cartoes}`;
 }
 
 // Dupla: tabela com a carga de cada atleta em cada movimento do WOD 1
@@ -396,13 +474,14 @@ $('chips').addEventListener('click', e => {
   renderRanking();
 });
 $('lista').addEventListener('click', e => {
-  const l = e.target.closest('.linha'); if (!l) return;
+  const l = e.target.closest('.clica'); if (!l) return;
   const id = l.dataset.id;
   abertos.has(id) ? abertos.delete(id) : abertos.add(id);
-  l.classList.toggle('aberta');
+  renderRanking();
 });
 
 if (REGRAS_URL) { $('regras').href = REGRAS_URL; $('regras').classList.remove('hidden'); }
+if (FUNDO_URL) { $('fundo').src = FUNDO_URL; $('fundo').classList.remove('hidden'); }
 if (API_URL.startsWith('COLE')) {
   $('carregando').innerHTML = '<div class="vazio">Configure a API_URL no arquivo leaderboard.html.</div>';
 } else if (!ID_EVENTO) {
