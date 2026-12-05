@@ -81,7 +81,11 @@
   .rl .pl { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
   .rl .pl span { font-size: .78rem; font-weight: 700; background: var(--fundo); border: 1px solid var(--borda); border-radius: 8px; padding: 3px 8px; }
   .rl .pl span i { font-style: normal; color: var(--az); margin-right: 4px; }
-  footer { color: var(--sub); font-size: .75rem; text-align: center; padding: 20px; }
+  footer { color: var(--sub); font-size: .75rem; text-align: center; padding: 24px 20px 30px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  footer img { width: 64px; height: 64px; object-fit: contain; }
+  .r360 { position: absolute; right: 18px; top: 22px; display: flex; flex-direction: column; align-items: center; gap: 4px; color: var(--sub); font-size: .62rem; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; text-decoration: none; }
+  .r360 img { width: 78px; height: 78px; object-fit: contain; }
+  @media (max-width: 760px) { .r360 img { width: 52px; height: 52px; } .r360 span { display: none; } }
   @media (max-width: 760px) {
     .tabela { display: none; } .cartoes { display: block; }
     .podio { gap: 8px; } .degrau .n { font-size: 2rem; } .degrau.p1 .n { font-size: 2.6rem; } .degrau .nm { font-size: .82rem; }
@@ -90,6 +94,7 @@
 </head>
 <body>
 <header><div class="topo">
+  <div class="r360"><img src="rank360.png" alt="RANK360"><span>Organização técnica</span></div>
   <div class="ev">PLACAR OFICIAL</div>
   <h1 class="rus">VITTI <span>GAMES</span> 2026</h1>
   <div class="info" id="info">Carregando...</div>
@@ -100,7 +105,7 @@
   </nav>
 </div></header>
 <main id="app"><div class="vazio">Carregando o placar...</div></main>
-<footer>Atualiza sozinho a cada 30 segundos · Organização técnica RANK360</footer>
+<footer><img src="rank360.png" alt="RANK360"><div>Organização técnica <b>RANK360</b> · atualiza sozinho a cada 30 segundos</div></footer>
 
 <script>
 /* ======== CONFIGURE AQUI ======== */
