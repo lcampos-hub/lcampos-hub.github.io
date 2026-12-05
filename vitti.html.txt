@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vitti Games 2026 · Placar oficial</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root { --az: #16BEFA; --nv: #0A141D; --fundo: #070D13; --card: #0F1B26; --borda: #1E2E3C; --tx: #EEF3F6; --sub: #8FA2B2; --ouro: #F5C542; --prata: #C9D3DB; --bronze: #D98A4E; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--fundo); color: var(--tx); font-family: Inter, system-ui, sans-serif; font-size: 15px; line-height: 1.45; min-height: 100vh; }
+  .rus { font-family: 'Russo One', Inter, sans-serif; font-weight: 400; }
+  header { background: linear-gradient(180deg, #0E2233 0%, var(--nv) 100%); border-bottom: 4px solid var(--az); position: relative; overflow: hidden; }
+  header::after { content: ''; position: absolute; right: -60px; top: -40px; width: 260px; height: 260px; background: radial-gradient(circle, rgba(22,190,250,.18), transparent 65%); }
+  .topo { max-width: 1180px; margin: 0 auto; padding: 22px 18px 16px; position: relative; z-index: 1; }
+  .ev { font-size: .8rem; letter-spacing: 3px; color: var(--az); font-weight: 800; }
+  h1 { font-size: clamp(1.8rem, 5vw, 2.8rem); line-height: 1.05; margin-top: 4px; letter-spacing: .5px; }
+  h1 span { color: var(--az); }
+  .info { color: var(--sub); font-size: .85rem; margin-top: 6px; }
+  .info b { color: var(--tx); }
+  nav { display: flex; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
+  nav button, nav a { font: inherit; font-weight: 800; font-size: .85rem; color: var(--tx); background: rgba(0,0,0,.35); border: 2px solid var(--borda); border-radius: 10px; padding: 9px 16px; cursor: pointer; text-decoration: none; }
+  nav button.on { background: var(--az); border-color: var(--az); color: var(--nv); }
+  nav a { border-color: var(--az); color: var(--az); }
+  main { max-width: 1180px; margin: 0 auto; padding: 18px 18px 60px; }
+  .chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 18px; }
+  .chip { flex-shrink: 0; font: inherit; font-weight: 700; font-size: .85rem; color: var(--tx); background: var(--card); border: 2px solid var(--borda); border-radius: 999px; padding: 8px 15px; cursor: pointer; white-space: nowrap; }
+  .chip.on { background: var(--az); border-color: var(--az); color: var(--nv); }
+  .podio { display: grid; grid-template-columns: 1fr 1.15fr 1fr; gap: 12px; align-items: end; max-width: 760px; margin: 0 auto 22px; }
+  .degrau { background: var(--card); border: 2px solid var(--borda); border-top: 6px solid var(--c); border-radius: 16px; padding: 16px 10px; text-align: center; min-width: 0; }
+  .degrau.p1 { padding: 22px 10px; border-color: var(--ouro); }
+  .degrau .n { font-size: 2.4rem; line-height: 1; color: var(--c); }
+  .degrau.p1 .n { font-size: 3.2rem; }
+  .degrau .nm { font-weight: 800; margin-top: 8px; font-size: .95rem; overflow-wrap: anywhere; }
+  .degrau .pt { color: var(--az); font-size: 1.15rem; margin-top: 4px; }
+  .cab { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+  .cab h2 { font-size: 1.35rem; letter-spacing: .5px; }
+  .cab .sub { color: var(--sub); font-size: .8rem; }
+  .tabela { border: 2px solid var(--borda); border-radius: 16px; overflow-x: auto; background: var(--card); }
+  table { width: 100%; border-collapse: collapse; }
+  th { font-size: .7rem; letter-spacing: 1.2px; text-transform: uppercase; color: var(--sub); font-weight: 800; padding: 12px 10px; border-bottom: 2px solid var(--borda); text-align: center; white-space: nowrap; }
+  th.esq { text-align: left; }
+  th small { display: block; color: var(--az); font-size: .62rem; letter-spacing: 1px; margin-top: 2px; }
+  td { padding: 12px 10px; border-bottom: 1px solid var(--borda); text-align: center; vertical-align: middle; }
+  tr:last-child td { border-bottom: none; }
+  td.pos { font-size: 1.5rem; width: 56px; }
+  td.nome { text-align: left; min-width: 200px; }
+  td.nome b { display: block; font-size: .98rem; }
+  td.nome span { color: var(--sub); font-size: .78rem; }
+  .cel .cp { font-size: 1.35rem; line-height: 1; }
+  .cel .pp { font-size: .78rem; font-weight: 800; color: var(--az); margin-top: 3px; }
+  .cel .rs { font-size: .74rem; color: var(--sub); margin-top: 1px; white-space: nowrap; }
+  .emp { display: inline-block; font-size: .6rem; font-weight: 800; letter-spacing: .8px; text-transform: uppercase; background: rgba(22,190,250,.15); color: var(--az); border-radius: 4px; padding: 1px 5px; margin-top: 3px; }
+  td.tot { font-size: 1.6rem; color: var(--az); text-align: right; padding-right: 18px; }
+  .c1 { color: var(--ouro); } .c2 { color: var(--prata); } .c3 { color: var(--bronze); }
+  tr.lider td { background: rgba(22,190,250,.05); }
+  .vazio { color: var(--sub); text-align: center; padding: 40px 10px; }
+  .legenda { color: var(--sub); font-size: .78rem; margin-top: 12px; line-height: 1.6; }
+  .cartoes { display: none; }
+  .cartao { background: var(--card); border: 2px solid var(--borda); border-radius: 14px; padding: 12px; margin-bottom: 10px; }
+  .cartao .l1 { display: flex; align-items: center; gap: 12px; }
+  .cartao .l1 .pos { font-size: 1.6rem; width: 42px; text-align: center; }
+  .cartao .l1 .nm { flex: 1; min-width: 0; } .cartao .l1 .nm b { display: block; } .cartao .l1 .nm span { color: var(--sub); font-size: .78rem; }
+  .cartao .l1 .tot { font-size: 1.5rem; color: var(--az); }
+  .grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(72px, 1fr)); gap: 6px; margin-top: 10px; }
+  .grade > div { background: var(--fundo); border: 1px solid var(--borda); border-radius: 10px; padding: 7px 4px; text-align: center; }
+  .grade .pv { font-size: .62rem; font-weight: 800; letter-spacing: .8px; color: var(--sub); text-transform: uppercase; }
+  .rods { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+  .bat { background: var(--card); border: 2px solid var(--borda); border-radius: 14px; overflow: hidden; margin-bottom: 12px; }
+  .bat-h { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 14px; background: #0C1721; border-bottom: 1px solid var(--borda); }
+  .bat-h b { font-size: 1.15rem; }
+  .st { font-size: .68rem; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; border-radius: 6px; padding: 3px 8px; }
+  .st.agora { background: var(--az); color: var(--nv); } .st.concluida { background: #1F5130; color: #BDF2CC; } .st.parcial { background: #4A3A10; color: #F5DA8A; } .st.aguardando { background: #1E2E3C; color: var(--sub); }
+  .hr { font-size: 1.15rem; margin-left: 8px; }
+  .rl { display: flex; gap: 12px; align-items: flex-start; padding: 10px 14px; border-bottom: 1px solid var(--borda); }
+  .rl:last-child { border-bottom: none; }
+  .rl .n { font-size: 1.3rem; color: var(--sub); width: 24px; text-align: center; }
+  .rl .eq { font-weight: 800; } .rl .ct { color: var(--sub); font-size: .78rem; }
+  .rl .pl { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+  .rl .pl span { font-size: .78rem; font-weight: 700; background: var(--fundo); border: 1px solid var(--borda); border-radius: 8px; padding: 3px 8px; }
+  .rl .pl span i { font-style: normal; color: var(--az); margin-right: 4px; }
+  footer { color: var(--sub); font-size: .75rem; text-align: center; padding: 20px; }
+  @media (max-width: 760px) {
+    .tabela { display: none; } .cartoes { display: block; }
+    .podio { gap: 8px; } .degrau .n { font-size: 2rem; } .degrau.p1 .n { font-size: 2.6rem; } .degrau .nm { font-size: .82rem; }
+  }
+</style>
+</head>
+<body>
+<header><div class="topo">
+  <div class="ev">PLACAR OFICIAL</div>
+  <h1 class="rus">VITTI <span>GAMES</span> 2026</h1>
+  <div class="info" id="info">Carregando...</div>
+  <nav>
+    <button class="on" data-aba="ranking">Ranking</button>
+    <button data-aba="baterias">Baterias</button>
+    <a id="contestar" class="hidden" target="_blank" rel="noopener">Contestar resultado</a>
+  </nav>
+</div></header>
+<main id="app"><div class="vazio">Carregando o placar...</div></main>
+<footer>Atualiza sozinho a cada 30 segundos · Organização técnica RANK360</footer>
+
+<script>
+/* ======== CONFIGURE AQUI ======== */
+const API_URL = 'https://script.google.com/macros/s/AKfycbxkfjc9Th6l1OcLx9mFcOcXx1BTLsuyWARgdUCiQCTw31IIHpLxAeNVLDbiTYNUvRAk/exec'; // URL /exec do Apps Script do Vitti
+const FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSd3IXGp3YzRaw8DpvUIQeTauDNC40C0OGtPyLFTh_PxFLW6OQ/viewform';                              // link do Google Forms de contestação (vazio = botão escondido)
+/* ================================ */
+
+let D = null, aba = 'ranking', cat = '', rod = 0;
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const cor = p => p >= 1 && p <= 3 ? 'c' + p : '';
+const curta = c => String(c).replace(/\s*\((Dupla|Individual)\)\s*$/i, '');
+try { cat = localStorage.getItem('vg_cat') || ''; } catch (e) {}
+
+if (FORM_URL) { $('contestar').href = FORM_URL; } else { $('contestar').style.display = 'none'; }
+document.querySelectorAll('nav button').forEach(b => b.onclick = () => { aba = b.dataset.aba; render(); });
+
+async function carregar() {
+  if (API_URL.indexOf('COLE') === 0) { $('app').innerHTML = '<div class="vazio">Configure a API_URL no arquivo placar.html.</div>'; return; }
+  try {
+    const r = await fetch(API_URL + '?acao=placar&t=' + Date.now());
+    const j = await r.json();
+    if (!j.ok) throw new Error(j.erro || 'erro');
+    D = j.dados;
+    const c = D.config;
+    $('info').innerHTML = [c.organizador && '<b>' + esc(c.organizador) + '</b>', esc(c.data), esc(c.local)].filter(Boolean).join(' · ') + ' · atualizado às ' + esc(D.atualizadoEm);
+    render();
+  } catch (e) {
+    if (!D) $('app').innerHTML = '<div class="vazio">Não foi possível carregar o placar agora. Tentando de novo...</div>';
+  }
+}
+
+function render() {
+  document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.aba === aba));
+  if (!D) return;
+  if (aba === 'ranking') renderRanking(); else renderBaterias();
+}
+
+function celula(x) {
+  if (!x) return '<span style="color:var(--sub)">—</span>';
+  return `<div class="cel"><div class="cp rus ${cor(x.pos)}">${x.pos}º</div><div class="pp">${x.pontos} pts</div><div class="rs">${esc(x.exibir)}</div>${x.empate ? '<span class="emp">empate</span>' : ''}</div>`;
+}
+
+function renderRanking() {
+  const cats = D.ranking.filter(c => c.equipes.length);
+  if (!cats.length) { $('app').innerHTML = '<div class="vazio">Nenhum atleta cadastrado ainda.</div>'; return; }
+  if (!cats.find(c => c.categoria === cat)) cat = cats[0].categoria;
+  const c = cats.find(x => x.categoria === cat);
+  const ind = c.formato === 'Individual';
+  const chips = `<div class="chips">${cats.map(x => `<button class="chip ${x.categoria === cat ? 'on' : ''}" data-cat="${esc(x.categoria)}">${esc(curta(x.categoria))}</button>`).join('')}</div>`;
+  const comPos = c.equipes.filter(e => e.posicao);
+  const deg = (e, p) => e ? `<div class="degrau ${p === 1 ? 'p1' : ''}" style="--c:var(${['--ouro', '--prata', '--bronze'][p - 1]})"><div class="n rus">${e.posicao}º</div><div class="nm">${esc(e.equipe)}</div><div class="pt rus">${e.total} PTS</div></div>` : '<div></div>';
+  const podio = comPos.length ? `<div class="podio">${deg(comPos[1], 2)}${deg(comPos[0], 1)}${deg(comPos[2], 3)}</div>` : '';
+  const nomes = e => !ind && e.atletas && e.atletas !== e.equipe ? `<span>${esc(e.atletas)}</span>` : '';
+  const linhas = c.equipes.map((e, i) => `<tr class="${i === 0 && e.posicao ? 'lider' : ''}"><td class="pos rus ${cor(e.posicao)}">${e.posicao ? e.posicao + 'º' : '—'}</td>
+    <td class="nome"><b>${esc(e.equipe)}</b>${nomes(e)}</td>${c.provas.map(p => `<td>${celula(e.provas[p.id])}</td>`).join('')}<td class="tot rus">${e.posicao ? e.total : '—'}</td></tr>`).join('');
+  const tabela = `<div class="tabela"><table><thead><tr><th>Pos</th><th class="esq">${ind ? 'Atleta' : 'Dupla / Atletas'}</th>${c.provas.map(p => `<th>${esc(p.nome)}<small>até 100 pts</small></th>`).join('')}<th style="text-align:right;padding-right:18px">Total<small>até ${c.provas.length * 100} pts</small></th></tr></thead><tbody>${linhas}</tbody></table></div>`;
+  const cartoes = `<div class="cartoes">${c.equipes.map(e => `<div class="cartao"><div class="l1"><div class="pos rus ${cor(e.posicao)}">${e.posicao ? e.posicao + 'º' : '—'}</div><div class="nm"><b>${esc(e.equipe)}</b>${nomes(e)}</div><div class="tot rus">${e.posicao ? e.total : '—'}</div></div>
+    <div class="grade">${c.provas.map(p => `<div><div class="pv">${esc(p.nome.replace('Prova ', 'P').replace(' · ', ' '))}</div>${celula(e.provas[p.id])}</div>`).join('')}</div></div>`).join('')}</div>`;
+  $('app').innerHTML = chips + podio + `<div class="cab"><h2 class="rus">${esc(c.categoria).toUpperCase()}</h2><div class="sub">Colocação, pontos e resultado em cada prova</div></div>` + tabela + cartoes +
+    `<p class="legenda">Em cada prova: colocação, pontos e resultado. Pontos por colocação: 1º = 100, 2º = 94, 3º = 88, 4º = 82, 5º = 76... (sempre 6 a menos por colocação) Resultados iguais dividem a colocação (selo "empate"). Tempo: quem não terminou no cap aparece como "CAP + reps que faltaram". Empate no total: mais 1º lugares, depois mais 2º, depois mais 3º, depois a melhor colocação na última prova. — = prova ainda não lançada.</p>`;
+  $('app').querySelectorAll('[data-cat]').forEach(b => b.onclick = () => { cat = b.dataset.cat; try { localStorage.setItem('vg_cat', cat); } catch (e) {} renderRanking(); });
+}
+
+function renderBaterias() {
+  const rs = D.rodadas;
+  if (!rs.length) { $('app').innerHTML = '<div class="vazio">Baterias ainda não sorteadas.</div>'; return; }
+  if (!rs.find(r => r.rodada === rod)) {
+    const ag = rs.find(r => r.baterias.some(b => b.status === 'agora' || b.status === 'parcial')) || rs.find(r => r.baterias.some(b => b.status === 'aguardando')) || rs[rs.length - 1];
+    rod = ag.rodada;
+  }
+  const r = rs.find(x => x.rodada === rod);
+  const nomeSt = { agora: 'Agora', concluida: 'Concluída', parcial: 'Em lançamento', aguardando: 'Aguardando' };
+  $('app').innerHTML = `<div class="rods">${rs.map(x => `<button class="chip ${x.rodada === rod ? 'on' : ''}" data-rod="${x.rodada}">${esc(x.nome)}</button>`).join('')}</div>` +
+    r.baterias.map(b => `<div class="bat"><div class="bat-h"><b class="rus">BATERIA ${b.bateria}</b><div><span class="st ${b.status}">${nomeSt[b.status] || ''}</span><span class="hr rus">${esc(b.horario)}</span></div></div>
+      ${b.raias.map(x => `<div class="rl"><div class="n rus">${x.raia}</div><div><div class="eq">${esc(x.equipe)}</div><div class="ct">${esc(x.categoria)}</div>
+        ${x.placar.some(p => p.valor !== '—') ? `<div class="pl">${x.placar.map(p => `<span><i>${esc(p.prova.replace('Prova ', 'P'))}</i>${esc(p.valor)}</span>`).join('')}</div>` : ''}</div></div>`).join('')}</div>`).join('') +
+    '<p class="legenda">Horários previstos. O resultado aparece na raia assim que a organização lança a bateria.</p>';
+  $('app').querySelectorAll('[data-rod]').forEach(b => b.onclick = () => { rod = Number(b.dataset.rod); renderBaterias(); });
+}
+
+carregar();
+setInterval(carregar, 30000);
+</script>
+</body>
+</html>
