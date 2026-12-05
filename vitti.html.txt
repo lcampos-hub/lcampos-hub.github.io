@@ -106,6 +106,7 @@
 /* ======== CONFIGURE AQUI ======== */
 const API_URL = 'https://script.google.com/macros/s/AKfycbxkfjc9Th6l1OcLx9mFcOcXx1BTLsuyWARgdUCiQCTw31IIHpLxAeNVLDbiTYNUvRAk/exec'; // URL /exec do Apps Script do Vitti
 const FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSd3IXGp3YzRaw8DpvUIQeTauDNC40C0OGtPyLFTh_PxFLW6OQ/viewform';                              // link do Google Forms de contestação (vazio = botão escondido)
+const FUNDO_URL = 'fundo-vitti.jpg';                             // imagem de fundo do topo (ex.: 'fundo.jpg' na mesma pasta do GitHub). Vazio = sem imagem
 /* ================================ */
 
 let D = null, aba = 'ranking', cat = '', rod = 0;
@@ -115,6 +116,7 @@ const cor = p => p >= 1 && p <= 3 ? 'c' + p : '';
 const curta = c => String(c).replace(/\s*\((Dupla|Individual)\)\s*$/i, '');
 try { cat = localStorage.getItem('vg_cat') || ''; } catch (e) {}
 
+if (FUNDO_URL) { document.querySelector('header').style.background = 'linear-gradient(180deg, rgba(10,20,29,.55) 0%, rgba(10,20,29,.92) 100%), url(' + FUNDO_URL + ') center/cover'; }
 if (FORM_URL) { $('contestar').href = FORM_URL; } else { $('contestar').style.display = 'none'; }
 document.querySelectorAll('nav button').forEach(b => b.onclick = () => { aba = b.dataset.aba; render(); });
 
