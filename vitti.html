@@ -53,6 +53,8 @@
   .cel .pp { font-size: .78rem; font-weight: 800; color: var(--az); margin-top: 3px; }
   .cel .rs { font-size: .74rem; color: var(--sub); margin-top: 1px; white-space: nowrap; }
   .emp { display: inline-block; font-size: .6rem; font-weight: 800; letter-spacing: .8px; text-transform: uppercase; background: rgba(22,190,250,.15); color: var(--az); border-radius: 4px; padding: 1px 5px; margin-top: 3px; }
+  .rev { display: inline-block; font-size: .6rem; font-weight: 800; letter-spacing: .8px; text-transform: uppercase; background: #F5C542; color: #0A141D; border-radius: 4px; padding: 1px 6px; margin-top: 3px; }
+  .rev { color: #0A141D !important; font-size: .6rem !important; }
   td.tot { font-size: 1.6rem; color: var(--az); text-align: right; padding-right: 18px; }
   .c1 { color: var(--ouro); } .c2 { color: var(--prata); } .c3 { color: var(--bronze); }
   tr.lider td { background: rgba(22,190,250,.05); }
@@ -148,7 +150,7 @@ function render() {
 
 function celula(x) {
   if (!x) return '<span style="color:var(--sub)">—</span>';
-  return `<div class="cel"><div class="cp rus ${cor(x.pos)}">${x.pos}º</div><div class="pp">${x.pontos} pts</div><div class="rs">${esc(x.exibir)}</div>${x.empate ? '<span class="emp">empate</span>' : ''}</div>`;
+  return `<div class="cel"><div class="cp rus ${cor(x.pos)}">${x.pos}º</div><div class="pp">${x.pontos} pts</div><div class="rs">${esc(x.exibir)}</div>${x.empate ? '<span class="emp">empate</span>' : ''}${x.revisao ? '<div><span class="rev">em revisão</span></div>' : ''}</div>`;
 }
 
 function renderRanking() {
@@ -161,14 +163,14 @@ function renderRanking() {
   const comPos = c.equipes.filter(e => e.posicao);
   const deg = (e, p) => e ? `<div class="degrau ${p === 1 ? 'p1' : ''}" style="--c:var(${['--ouro', '--prata', '--bronze'][p - 1]})"><div class="n rus">${e.posicao}º</div><div class="nm">${esc(e.equipe)}</div><div class="pt rus">${e.total} PTS</div></div>` : '<div></div>';
   const podio = comPos.length ? `<div class="podio">${deg(comPos[1], 2)}${deg(comPos[0], 1)}${deg(comPos[2], 3)}</div>` : '';
-  const nomes = e => !ind && e.atletas && e.atletas !== e.equipe ? `<span>${esc(e.atletas)}</span>` : '';
+  const nomes = e => (!ind && e.atletas && e.atletas !== e.equipe ? `<span>${esc(e.atletas)}</span>` : '') + (Object.values(e.provas).some(x => x.revisao) ? ' <span class="rev">em revisão</span>' : '');
   const linhas = c.equipes.map((e, i) => `<tr class="${i === 0 && e.posicao ? 'lider' : ''}"><td class="pos rus ${cor(e.posicao)}">${e.posicao ? e.posicao + 'º' : '—'}</td>
     <td class="nome"><b>${esc(e.equipe)}</b>${nomes(e)}</td>${c.provas.map(p => `<td>${celula(e.provas[p.id])}</td>`).join('')}<td class="tot rus">${e.posicao ? e.total : '—'}</td></tr>`).join('');
   const tabela = `<div class="tabela"><table><thead><tr><th>Pos</th><th class="esq">${ind ? 'Atleta' : 'Dupla / Atletas'}</th>${c.provas.map(p => `<th>${esc(p.nome)}<small>até 100 pts</small></th>`).join('')}<th style="text-align:right;padding-right:18px">Total<small>até ${c.provas.length * 100} pts</small></th></tr></thead><tbody>${linhas}</tbody></table></div>`;
   const cartoes = `<div class="cartoes">${c.equipes.map(e => `<div class="cartao"><div class="l1"><div class="pos rus ${cor(e.posicao)}">${e.posicao ? e.posicao + 'º' : '—'}</div><div class="nm"><b>${esc(e.equipe)}</b>${nomes(e)}</div><div class="tot rus">${e.posicao ? e.total : '—'}</div></div>
     <div class="grade">${c.provas.map(p => `<div><div class="pv">${esc(p.nome.replace('Prova ', 'P').replace(' · ', ' '))}</div>${celula(e.provas[p.id])}</div>`).join('')}</div></div>`).join('')}</div>`;
   $('app').innerHTML = chips + podio + `<div class="cab"><h2 class="rus">${esc(c.categoria).toUpperCase()}</h2><div class="sub">Colocação, pontos e resultado em cada prova</div></div>` + tabela + cartoes +
-    `<p class="legenda">Em cada prova: colocação, pontos e resultado. Pontos por colocação: 1º = 100, 2º = 94, 3º = 88, 4º = 82, 5º = 76... (sempre 6 a menos por colocação) Resultados iguais dividem a colocação (selo "empate"). Tempo: quem não terminou no cap aparece como "CAP + reps que faltaram". Empate no total: mais 1º lugares, depois mais 2º, depois mais 3º, depois a melhor colocação na última prova. — = prova ainda não lançada.</p>`;
+    `<p class="legenda">Em cada prova: colocação, pontos e resultado. Pontos por colocação: 1º = 100, 2º = 94, 3º = 88, 4º = 82, 5º = 76... (sempre 6 a menos por colocação) Resultados iguais dividem a colocação (selo "empate"). "Em revisão": resultado em análise pela organização, pode mudar. Tempo: quem não terminou no cap aparece como "CAP + reps que faltaram". Empate no total: mais 1º lugares, depois mais 2º, depois mais 3º, depois a melhor colocação na última prova. — = prova ainda não lançada.</p>`;
   $('app').querySelectorAll('[data-cat]').forEach(b => b.onclick = () => { cat = b.dataset.cat; try { localStorage.setItem('vg_cat', cat); } catch (e) {} renderRanking(); });
 }
 
